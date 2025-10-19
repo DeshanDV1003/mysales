@@ -1,0 +1,65 @@
+{
+  "Files": [
+    {
+      "Id": "C:\\Work\\mysales\\src\\MySales.Blazor\\bin\\Debug\\net8.0\\wwwroot\\_framework\\blazor.webassembly.js",
+      "PackagePath": "staticwebassets\\_framework\\blazor.webassembly.js"
+    },
+    {
+      "Id": "C:\\Work\\mysales\\src\\MySales.Blazor\\obj\\Debug\\net8.0\\compressed\\cv4b1jms32.gz",
+      "PackagePath": "staticwebassets\\_framework\\blazor.webassembly.js.gz"
+    },
+    {
+      "Id": "C:\\Work\\mysales\\src\\MySales.Blazor\\obj\\Debug\\net8.0\\scopedcss\\bundle\\MySales.Blazor.styles.css",
+      "PackagePath": "staticwebassets\\MySales.Blazor.styles.css"
+    },
+    {
+      "Id": "C:\\Work\\mysales\\src\\MySales.Blazor\\wwwroot\\css\\app.css",
+      "PackagePath": "staticwebassets\\css\\app.css"
+    },
+    {
+      "Id": "C:\\Work\\mysales\\src\\MySales.Blazor\\wwwroot\\css\\bootstrap\\bootstrap.min.css",
+      "PackagePath": "staticwebassets\\css\\bootstrap\\bootstrap.min.css"
+    },
+    {
+      "Id": "C:\\Work\\mysales\\src\\MySales.Blazor\\wwwroot\\css\\bootstrap\\bootstrap.min.css.map",
+      "PackagePath": "staticwebassets\\css\\bootstrap\\bootstrap.min.css.map"
+    },
+    {
+      "Id": "C:\\Work\\mysales\\src\\MySales.Blazor\\wwwroot\\favicon.png",
+      "PackagePath": "staticwebassets\\favicon.png"
+    },
+    {
+      "Id": "C:\\Work\\mysales\\src\\MySales.Blazor\\wwwroot\\icon-192.png",
+      "PackagePath": "staticwebassets\\icon-192.png"
+    },
+    {
+      "Id": "C:\\Work\\mysales\\src\\MySales.Blazor\\wwwroot\\index.html",
+      "PackagePath": "staticwebassets\\index.html"
+    },
+    {
+      "Id": "C:\\Work\\mysales\\src\\MySales.Blazor\\wwwroot\\sample-data\\weather.json",
+      "PackagePath": "staticwebassets\\sample-data\\weather.json"
+    },
+    {
+      "Id": "C:\\Work\\mysales\\src\\MySales.Blazor\\wwwroot\\theme.css",
+      "PackagePath": "staticwebassets\\theme.css"
+    },
+    {
+      "Id": "obj\\Debug\\net8.0\\staticwebassets\\msbuild.MySales.Blazor.Microsoft.AspNetCore.StaticWebAssets.props",
+      "PackagePath": "build\\Microsoft.AspNetCore.StaticWebAssets.props"
+    },
+    {
+      "Id": "obj\\Debug\\net8.0\\staticwebassets\\msbuild.build.MySales.Blazor.props",
+      "PackagePath": "build\\MySales.Blazor.props"
+    },
+    {
+      "Id": "obj\\Debug\\net8.0\\staticwebassets\\msbuild.buildMultiTargeting.MySales.Blazor.props",
+      "PackagePath": "buildMultiTargeting\\MySales.Blazor.props"
+    },
+    {
+      "Id": "obj\\Debug\\net8.0\\staticwebassets\\msbuild.buildTransitive.MySales.Blazor.props",
+      "PackagePath": "buildTransitive\\MySales.Blazor.props"
+    }
+  ],
+  "ElementsToRemove": []
+}

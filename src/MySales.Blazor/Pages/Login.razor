@@ -1,0 +1,28 @@
+@page "/login"
+@inject HttpClient Http
+@inject AuthService Auth
+@inject MySales.Blazor.Services.AuthService Auth
+
+
+<h3>Sign In</h3>
+<div class="card" style="max-width:420px">
+  <div class="grid">
+    <input @bind="email" placeholder="Email" />
+    <input @bind="password" placeholder="Password" type="password" />
+    <button class="btn" @onclick="DoLogin">Sign In</button>
+    @if(error is not null) { <div style="color:#ef4444">@error</div> }
+    <div style="font-size:12px;color:var(--muted)">Try admin@mysales.local / Admin@123</div>
+  </div>
+</div>
+
+@code {
+  string email="", password="";
+  string? error;
+
+  async Task DoLogin()
+  {
+    error=null;
+    var ok = await Auth.LoginAsync(email, password);
+    if(!ok) error="Invalid credentials";
+  }
+}

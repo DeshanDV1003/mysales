@@ -1,0 +1,11 @@
+C:\Work\mysales\src\MySales.Core\bin\Debug\net8.0\MySales.Core.deps.json
+C:\Work\mysales\src\MySales.Core\bin\Debug\net8.0\MySales.Core.dll
+C:\Work\mysales\src\MySales.Core\bin\Debug\net8.0\MySales.Core.pdb
+C:\Work\mysales\src\MySales.Core\obj\Debug\net8.0\MySales.Core.GeneratedMSBuildEditorConfig.editorconfig
+C:\Work\mysales\src\MySales.Core\obj\Debug\net8.0\MySales.Core.AssemblyInfoInputs.cache
+C:\Work\mysales\src\MySales.Core\obj\Debug\net8.0\MySales.Core.AssemblyInfo.cs
+C:\Work\mysales\src\MySales.Core\obj\Debug\net8.0\MySales.Core.csproj.CoreCompileInputs.cache
+C:\Work\mysales\src\MySales.Core\obj\Debug\net8.0\MySales.Core.dll
+C:\Work\mysales\src\MySales.Core\obj\Debug\net8.0\refint\MySales.Core.dll
+C:\Work\mysales\src\MySales.Core\obj\Debug\net8.0\MySales.Core.pdb
+C:\Work\mysales\src\MySales.Core\obj\Debug\net8.0\ref\MySales.Core.dll

@@ -1,0 +1,100 @@
+@page "/invoices"
+@inject HttpClient Http
+
+<h3>Invoices</h3>
+
+<div class="card">
+  <div class="grid grid-2">
+    <select @bind="customerId">
+      <option value="0">-- Select Customer --</option>
+      @foreach (var c in customers) { <option value="@c.Id">@c.Name</option> }
+    </select>
+
+    <select @bind="selectedItemId">
+      <option value="0">-- Select Item --</option>
+      @foreach (var i in items) { <option value="@i.Id">@i.Name (@i.Stock)</option> }
+    </select>
+    <input @bind="qty" type="number" step="0.01" placeholder="Qty" />
+    <button class="btn secondary" @onclick="AddLine">Add Line</button>
+  </div>
+
+  <div style="margin-top:12px">
+    <table>
+      <thead><tr><th>Item</th><th>Qty</th><th>Price</th><th>Line Total</th></tr></thead>
+      <tbody>
+        @foreach (var l in lines)
+        {
+          <tr><td>@l.ItemName</td><td>@l.Qty</td><td>@l.Price</td><td>@(l.Qty * l.Price)</td></tr>
+        }
+      </tbody>
+    </table>
+    <div style="text-align:right;margin-top:8px"><b>Total:</b> @lines.Sum(x => x.Qty * x.Price)</div>
+    <div style="margin-top:8px"><button class="btn" @onclick="SubmitInvoice" disabled="@(!lines.Any() || customerId==0)">Place Invoice</button></div>
+  </div>
+</div>
+
+<div class="card" style="margin-top:12px">
+  <h4>Invoice Summary</h4>
+  <table>
+    <thead><tr><th>No</th><th>Date</th><th>Customer</th><th>Lines</th><th>Total</th></tr></thead>
+    <tbody>
+      @foreach (var s in summary)
+      {
+        <tr>
+          <td>@s.Number</td>
+          <td>@s.Date.ToLocalTime()</td>
+          <td>@s.Customer</td>
+          <td>@s.Lines</td>
+          <td>@s.Total</td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</div>
+
+@code {
+  class Customer { public int Id {get;set;} public string Name {get;set;} = ""; }
+  class Item { public int Id {get;set;} public string Name {get;set;} = ""; public decimal Stock {get;set;} public decimal Price {get;set;} }
+  class Summary { public int Id {get;set;} public string Number {get;set;} = ""; public DateTime Date {get;set;} public string Customer {get;set;}=""; public int Lines {get;set;} public decimal Total {get;set;} }
+
+  List<Customer> customers = new();
+  List<Item> items = new();
+  List<(int ItemId,string ItemName, decimal Qty, decimal Price)> lines = new();
+  List<Summary> summary = new();
+
+  int customerId, selectedItemId;
+  decimal qty=1;
+
+  protected override async Task OnInitializedAsync()
+  {
+    customers = await Http.GetFromJsonAsync<List<Customer>>("/api/customers") ?? new();
+    items = await Http.GetFromJsonAsync<List<Item>>("/api/items") ?? new();
+    await LoadSummary();
+  }
+
+  async Task LoadSummary() => summary = await Http.GetFromJsonAsync<List<Summary>>("/api/invoices/summary") ?? new();
+
+  void AddLine()
+  {
+    var it = items.FirstOrDefault(x=>x.Id==selectedItemId);
+    if (it is null || qty <= 0) return;
+    lines.Add((it.Id, it.Name, qty, it.Price));
+    qty = 1;
+  }
+
+  async Task SubmitInvoice()
+  {
+    var payload = new {
+      CustomerId = customerId,
+      Lines = lines.Select(x => new { ItemId = x.ItemId, Qty = x.Qty }).ToList()
+    };
+    var r = await Http.PostAsJsonAsync("/api/invoices", payload);
+    if (r.IsSuccessStatusCode)
+    {
+      lines.Clear();
+      // refresh source lists (stock changed)
+      items = await Http.GetFromJsonAsync<List<Item>>("/api/items") ?? new();
+      await LoadSummary();
+    }
+  }
+}

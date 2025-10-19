@@ -1,0 +1,41 @@
+@page "/items"
+@inject HttpClient Http
+
+<h3>Items</h3>
+<div class="card">
+  <div class="grid grid-2">
+    <input @bind="form.Code" placeholder="Code" />
+    <input @bind="form.Name" placeholder="Name" />
+    <input @bind="form.Price" placeholder="Price" type="number" step="0.01" />
+    <input @bind="form.Stock" placeholder="Stock" type="number" step="0.01" />
+    <div><label><input type="checkbox" @bind="form.IsActive" /> Active</label></div>
+    <div><button class="btn" @onclick="Save">Add</button></div>
+  </div>
+</div>
+
+<div class="card" style="margin-top:12px">
+<table>
+  <thead><tr><th>Code</th><th>Name</th><th>Price</th><th>Stock</th></tr></thead>
+  <tbody>
+    @foreach (var i in list)
+    {
+      <tr><td>@i.Code</td><td>@i.Name</td><td>@i.Price</td><td>@i.Stock</td></tr>
+    }
+  </tbody>
+</table>
+</div>
+
+@code {
+  List<Item> list = new();
+  Item form = new();
+  class Item { public int Id {get;set;} public string Code {get;set;}=""; public string Name {get;set;}=""; public decimal Price {get;set;} public decimal Stock {get;set;} public bool IsActive {get;set;}=true; }
+
+  protected override async Task OnInitializedAsync() => await Load();
+  async Task Load() => list = await Http.GetFromJsonAsync<List<Item>>("/api/items") ?? new();
+  async Task Save()
+  {
+    if (string.IsNullOrWhiteSpace(form.Code) || string.IsNullOrWhiteSpace(form.Name)) return;
+    var r = await Http.PostAsJsonAsync("/api/items", form);
+    if (r.IsSuccessStatusCode) { form = new(); await Load(); }
+  }
+}

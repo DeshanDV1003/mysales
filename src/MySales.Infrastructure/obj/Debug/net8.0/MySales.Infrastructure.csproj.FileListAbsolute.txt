@@ -1,0 +1,17 @@
+C:\Work\mysales\src\MySales.Infrastructure\bin\Debug\net8.0\MySales.Infrastructure.deps.json
+C:\Work\mysales\src\MySales.Infrastructure\bin\Debug\net8.0\MySales.Infrastructure.runtimeconfig.json
+C:\Work\mysales\src\MySales.Infrastructure\bin\Debug\net8.0\MySales.Infrastructure.dll
+C:\Work\mysales\src\MySales.Infrastructure\bin\Debug\net8.0\MySales.Infrastructure.pdb
+C:\Work\mysales\src\MySales.Infrastructure\bin\Debug\net8.0\MySales.Core.dll
+C:\Work\mysales\src\MySales.Infrastructure\bin\Debug\net8.0\MySales.Core.pdb
+C:\Work\mysales\src\MySales.Infrastructure\obj\Debug\net8.0\MySales.Infrastructure.csproj.AssemblyReference.cache
+C:\Work\mysales\src\MySales.Infrastructure\obj\Debug\net8.0\MySales.Infrastructure.GeneratedMSBuildEditorConfig.editorconfig
+C:\Work\mysales\src\MySales.Infrastructure\obj\Debug\net8.0\MySales.Infrastructure.AssemblyInfoInputs.cache
+C:\Work\mysales\src\MySales.Infrastructure\obj\Debug\net8.0\MySales.Infrastructure.AssemblyInfo.cs
+C:\Work\mysales\src\MySales.Infrastructure\obj\Debug\net8.0\MySales.Infrastructure.csproj.CoreCompileInputs.cache
+C:\Work\mysales\src\MySales.Infrastructure\obj\Debug\net8.0\MySales..9BFA4058.Up2Date
+C:\Work\mysales\src\MySales.Infrastructure\obj\Debug\net8.0\MySales.Infrastructure.dll
+C:\Work\mysales\src\MySales.Infrastructure\obj\Debug\net8.0\refint\MySales.Infrastructure.dll
+C:\Work\mysales\src\MySales.Infrastructure\obj\Debug\net8.0\MySales.Infrastructure.pdb
+C:\Work\mysales\src\MySales.Infrastructure\obj\Debug\net8.0\MySales.Infrastructure.genruntimeconfig.cache
+C:\Work\mysales\src\MySales.Infrastructure\obj\Debug\net8.0\ref\MySales.Infrastructure.dll

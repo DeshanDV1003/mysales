@@ -1,0 +1,3 @@
+﻿<Project>
+  <Import Project="..\build\MySales.Blazor.props" />
+</Project>
